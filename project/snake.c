@@ -1,14 +1,19 @@
 #include <stdlib.h>
+#include <string.h>
 
 #include "linked_list.h"
 #include "snake.h"
 #include "terminal.h"
 #include "utils.h"
 #include "config.h"
+#include "display.h"
 
-bool snake_present[SCREEN_HEIGHT * SCREEN_WIDTH] = {0};
+bool *snake_present;
 
-Snake *init_snake(const int y, const int x) {
+Snake *init_snake(struct Screen *screen, const Point pos) {
+	
+	snake_present = calloc(screen->height * screen->width, sizeof *snake_present);
+	memset(snake_present, 0, screen->height * screen->width);
 
 	Snake *snake = malloc(sizeof *snake);
 	snake->list = init_list();
@@ -16,15 +21,13 @@ Snake *init_snake(const int y, const int x) {
 	snake->dir_x = 1;
 	snake->dir_y = 0;
 
-	Point pos = {y, x};
-
 	Node *node = init_node(pos);
 	append_node(snake->list, node);
 
 	return snake;
 }
 
-void update_snake(Snake *snake, const Key key, const int screen_height, const int screen_width) {
+int update_snake(Snake *snake, const Key key, const int screen_height, const int screen_width) {
 	switch (key) {
                 case KEY_LEFT:
 			if (snake->dir_x == 0) {
@@ -67,17 +70,28 @@ void update_snake(Snake *snake, const Key key, const int screen_height, const in
 	Point prev_pos = {y, x};
 	Point curr_pos;
 	
+	memset(snake_present, 0, screen_height * screen_width);
+ 	
 	while (node) {
 		curr_pos = node->pos;
 		node->pos = prev_pos;
+		
+		int idx = pos_to_idx(node->pos, screen_width);
+		if (snake_present[idx])
+			return -1;
+		else
+			snake_present[idx] = 1;		
+		
 		prev_pos = curr_pos;
 		node = node->next;
 	}
-		
+
+	return 0;		
 }
 
 void free_snake(Snake *snake) {
 	
+	free(snake_present);
 	free_list(snake->list);
 	free(snake);
 }
