@@ -6,6 +6,7 @@
 #include "snake.h"
 #include "point.h"
 #include "linked_list.h"
+#include "utils.h"
 
 const int DO_BORDER = 1;
 int has_drawn = 0;
@@ -27,12 +28,10 @@ void clear(const Screen *screen, const char fill_char) {
 }
 
 void set_cell(const Screen *screen, const Point pos, const char fill_char) {
-	
-	const int arr_pos = pos.y * screen->width + pos.x;
-	screen->array[arr_pos] = fill_char;
+	screen->array[pos_to_idx(pos, screen->width)] = fill_char;
 }
 
-void draw_snake(const Screen *screen, const Snake *snake) {
+void draw_snake(const Screen *screen, const struct Snake *snake) {
 	
 	char head_char;
 	if (snake->dir_x == 1)
