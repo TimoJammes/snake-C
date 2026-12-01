@@ -1,10 +1,12 @@
 #include <stdlib.h>
 
-
 #include "linked_list.h"
 #include "snake.h"
 #include "terminal.h"
 #include "utils.h"
+#include "config.h"
+
+bool snake_present[SCREEN_HEIGHT * SCREEN_WIDTH] = {0};
 
 Snake *init_snake(const int y, const int x) {
 
@@ -62,20 +64,15 @@ void update_snake(Snake *snake, const Key key, const int screen_height, const in
 	y = wrap(y, screen_height);
 
 	Node *node = snake->list->head;
-	Point tmp_prev_pos = {node->pos.y, node->pos.x};
-	Point tmp_curr_pos = {-1, -1};
+	Point prev_pos = {y, x};
+	Point curr_pos;
 	
-	node = node->next;
 	while (node) {
-		tmp_curr_pos = node->pos;
-		node->pos = tmp_prev_pos;
-		tmp_prev_pos = tmp_curr_pos;
+		curr_pos = node->pos;
+		node->pos = prev_pos;
+		prev_pos = curr_pos;
 		node = node->next;
 	}
-
-
-	snake->list->head->pos.x = x;
-	snake->list->head->pos.y = y;
 		
 }
 
