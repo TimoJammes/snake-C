@@ -1,0 +1,7 @@
+#ifndef SNAKE_CONFIG_H_INCLUDED
+#define SNAKE_CONFIG_H_INCLUDED
+
+#define SCREEN_HEIGHT 10
+#define SCREEN_WIDTH 20
+
+#endif
