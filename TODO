@@ -1,0 +1,9 @@
+make sleep in loop only count for drawing; track user input as soon as its in until next frame is drawn
+display: change pixel size
+	larger pixel: pixel art snake head?
+add snake collision with wall (toggleable)
+add snake collision with itself
+add apples
+add score
+add win condition
+add win/death text/screen
