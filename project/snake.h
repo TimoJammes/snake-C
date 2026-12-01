@@ -1,8 +1,9 @@
 #ifndef SNAKE_SNAKE_H_INCLUDED
 #define SNAKE_SNAKE_H_INCLUDED
 
-#include "linked_list.h"
+typedef struct LinkedList LinkedList;
 #include "terminal.h"
+struct Screen;
 
 #define SNAKE_HEAD_UP_CHAR '^'
 #define SNAKE_HEAD_DOWN_CHAR 'v'
@@ -16,7 +17,8 @@ typedef struct Snake {
 } Snake;
 
 
-Snake *init_snake(const int y, const int x);
-void update_snake(Snake *snake, const Key key, const int screen_height, const int screen_width);
+Snake *init_snake(struct Screen *screen, const Point pos);
+//returns -1 if snake collides with itself; 0 if snake survives update
+int update_snake(Snake *snake, const Key key, const int screen_height, const int screen_width);
 void free_snake(Snake *snake);
 #endif
