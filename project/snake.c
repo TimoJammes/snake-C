@@ -43,7 +43,8 @@ void snake_add_length(Snake *snake, const struct Screen *screen, const int dir_y
 
 
 }
-int update_snake(Snake *snake, const Key key, const int screen_height, const int screen_width) {
+
+void update_snake_dir(Snake *snake, const Key key) {
 	switch (key) {
                 case KEY_LEFT:
 			if (snake->dir_x == 0) {
@@ -71,7 +72,10 @@ int update_snake(Snake *snake, const Key key, const int screen_height, const int
 			break;
 		default:
 			break;
-        }
+	}
+}
+
+int update_snake_pos(Snake *snake, const int screen_height, const int screen_width) {
 
         int x = snake->list->head->pos.x;
 	int y = snake->list->head->pos.y;
