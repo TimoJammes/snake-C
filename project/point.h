@@ -7,4 +7,5 @@ typedef struct Point {
 } Point;
 
 bool point_eq(Point p1, Point p2);
+Point point_min(Point p1, Point p2);
 #endif
