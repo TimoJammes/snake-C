@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include <stdlib.h>
+//#include <stdlib.h>
 #include <unistd.h>
 
 #include "display.h"
@@ -11,19 +11,13 @@
 
 int main(void) {
 	
-	raw_on();
-	atexit(raw_off);
+	raw_terminal_setup();	
 
 	Screen *screen = init_screen(SCREEN_HEIGHT, SCREEN_WIDTH);
 	Point snake_init_pos = {2, 2};
 	Snake *snake = init_snake(screen, snake_init_pos);
 	
-	for (int i=0;i>-screen->width+1;i--) {
-		Node *tail = snake->list->tail;
-		Point pos = {tail->pos.y, wrap(tail->pos.x-1, screen->width)};
-		Node *node = init_node(pos);
-		append_node(snake->list, node);
-	}
+	snake_add_length(snake, screen, 0, -1, 4);
 
 	for (;;) {
 		usleep(200000);
