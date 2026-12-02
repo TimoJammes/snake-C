@@ -27,14 +27,14 @@ Snake *init_snake(const struct Screen *screen, const Point pos) {
 	return snake;
 }
 
-void snake_add_length(Snake *snake, const struct Screen *screen, const int dir_y, const int dir_x, const int n_nodes) {
-	assert(!(dir_y != 0 && dir_x != 0));
-	assert(!(dir_y == 0 && dir_x == 0));
+void snake_add_length(Snake *snake, const struct Screen *screen, const Point dir, const int n_nodes) {
+	assert(!(dir.y != 0 && dir.x != 0));
+	assert(!(dir.y == 0 && dir.x == 0));
 
 	for (int i=0; i < n_nodes; i++) {
 		Node *tail = snake->list->tail;
-		int y = wrap(tail->pos.y + dir_y, screen->height);
-		int x = wrap(tail->pos.x + dir_x, screen->width);
+		int y = wrap(tail->pos.y + dir.y, screen->height);
+		int x = wrap(tail->pos.x + dir.x, screen->width);
 
 		Point pos = {y, x};
 		Node *node = init_node(pos);
@@ -42,6 +42,18 @@ void snake_add_length(Snake *snake, const struct Screen *screen, const int dir_y
 	}
 
 
+}
+
+Point snake_tail_dir(Snake *snake) {
+	assert(snake->list->length > 1);
+	
+	Node *node = snake->list->head;
+
+	while (node->next->next != NULL) {
+		node = node->next;
+	}
+	
+	return point_min(node->next->pos, node->pos);
 }
 
 void update_snake_dir(Snake *snake, const Key key) {
@@ -107,6 +119,19 @@ int update_snake_pos(Snake *snake, const int screen_height, const int screen_wid
 	}
 
 	return 0;		
+}
+
+bool snake_usable_key(const Snake *snake, const Key key) {
+	switch (key) {
+		case KEY_LEFT:
+		case KEY_RIGHT:
+			return snake->dir_x == 0;
+		case KEY_UP:
+		case KEY_DOWN:
+			return snake->dir_y == 0;
+		default:
+			return false;
+	}
 }
 
 void free_snake(Snake *snake) {

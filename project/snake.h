@@ -18,9 +18,13 @@ typedef struct Snake {
 
 
 Snake *init_snake(const struct Screen *screen, const Point pos);
-void snake_add_length(Snake *snake, const struct Screen *screen, const int dir_y, const int dir_x, const int n_nodes);
+//adds n_nodes to tail of snake in direction dir
+void snake_add_length(Snake *snake, const struct Screen *screen, const Point dir, const int n_nodes);
+//returns direction of tail - tail->prev
+Point snake_tail_dir(Snake *snake);
 //returns -1 if snake collides with itself; 0 if snake survives update
 void update_snake_dir(Snake *snake, const Key key);
 int update_snake_pos(Snake *snake, const int screen_height, const int screen_width);
+bool snake_usable_key(const Snake *snake, const Key key);
 void free_snake(Snake *snake);
 #endif
