@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-//#include <time.h>
+#include <time.h>
 
 #include "display.h"
 #include "terminal.h"
@@ -12,6 +12,15 @@
 #include "point.h"
 #include "apple.h"
 
+static const double dt = (double) 1 / FPS;
+
+static double now_sec(void) {
+	struct timespec ts;
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	
+	return ts.tv_sec + ts.tv_nsec / 1e9;
+}
+
 int main(void) {
 	srand(42); //init rand(), same seed = reproducible
 	
@@ -21,13 +30,15 @@ int main(void) {
 
 	Point snake_init_pos = {2, 2};
 	Snake *snake = init_snake(screen, snake_init_pos);
-	snake_add_length(snake, screen, 0, -1, 4);
+	snake_add_length(snake, screen, 0, -1, 3);
 	
 	Apple *apple = NULL;
 	regen_apple(screen, snake, &apple);
+	
+	double next = now_sec();
 
 	for (;;) {
-		usleep(200000);
+//		usleep(200000);
 		Key key = read_input();
 		
 		if (key == KEY_QUIT)
@@ -50,6 +61,14 @@ int main(void) {
 		draw_apple(screen, apple);
 		
 		flip(screen, 1, snake->list->length);
+
+		next += dt;
+		double wait = next - now_sec();
+
+		if (wait > 0) {
+			struct timespec s = { (time_t)wait, (long)((wait - (time_t)wait) * 1e9) };
+			nanosleep(&s, NULL);
+		}
 	}
 
 	free_screen(screen);
