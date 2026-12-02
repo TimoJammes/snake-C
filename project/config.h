@@ -3,5 +3,5 @@
 
 #define SCREEN_HEIGHT 10
 #define SCREEN_WIDTH 20
-
+#define FPS 5
 #endif
