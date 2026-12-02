@@ -11,6 +11,9 @@ You can end the game at any time by pressing `x` or `q`.
 
 
 Author: 
+
 Timothe Jammes
+
 github.com/TimoJammes
+
 timothe.jammes@gmail.com
