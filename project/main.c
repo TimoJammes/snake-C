@@ -1,6 +1,7 @@
 #include <stdio.h>
-//#include <stdlib.h>
+#include <stdlib.h>
 #include <unistd.h>
+//#include <time.h>
 
 #include "display.h"
 #include "terminal.h"
@@ -8,35 +9,52 @@
 #include "utils.h"
 #include "config.h"
 #include "linked_list.h"
+#include "point.h"
+#include "apple.h"
 
 int main(void) {
+	srand(42); //init rand(), same seed = reproducible
 	
 	raw_terminal_setup();	
 
 	Screen *screen = init_screen(SCREEN_HEIGHT, SCREEN_WIDTH);
+
 	Point snake_init_pos = {2, 2};
 	Snake *snake = init_snake(screen, snake_init_pos);
-	
 	snake_add_length(snake, screen, 0, -1, 4);
+	
+	Apple *apple = NULL;
+	regen_apple(screen, snake, &apple);
 
 	for (;;) {
 		usleep(200000);
 		Key key = read_input();
-
+		
 		if (key == KEY_QUIT)
 			break;
 		
-		if (update_snake(snake, key, screen->height, screen->width))
+		if (is_arrow_key(key))
+			update_snake_dir(snake, key);
+		
+		if (update_snake_pos(snake, screen->height, screen->width))
 			break;		
+		
+		if (point_eq(apple->pos, snake->list->head->pos)) {
+			snake_add_length(snake, screen, snake->dir_y, snake->dir_x, 1);
+			regen_apple(screen, snake, &apple);
+		}
+					
+		
 		clear(screen, ' ');
 		draw_snake(screen, snake);
+		draw_apple(screen, apple);
 		
 		flip(screen, 1);
 	}
 
 	free_screen(screen);
 	free_snake(snake);
-
+	free_apple(apple);
 	return 0;
 
 }
