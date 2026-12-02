@@ -10,6 +10,7 @@
 #include "apple.h"
 
 const int DO_BORDER = 1;
+const int DO_SCORE = 1;
 int has_drawn = 0;
 
 Screen *init_screen(const int height, const int width) {
@@ -60,13 +61,23 @@ void draw_apple(const Screen *screen, const struct Apple *apple) {
 	set_cell(screen, apple->pos, 'A');
 }
 
-void flip(const Screen *screen, const int horiz_spacing) {
+void flip(const Screen *screen, const int horiz_spacing, const int score) {
 	
 	
 	fputs("\033[H", stdout);
-	char *s;	
-	if (DO_BORDER) {	
+	char *s;
+	
+	if (DO_SCORE || DO_BORDER) {
 		s = calloc((horiz_spacing + 1) * screen->width, sizeof *s);
+	}	
+	if (DO_SCORE) {
+		strcpy(s, "Score: ");
+		sprintf(s+strlen(s), "%d", score);
+		printf("%s\n", s);
+	}
+
+	if (DO_BORDER) {	
+		//s = calloc((horiz_spacing + 1) * screen->width, sizeof *s);
 		s[(horiz_spacing + 1) * screen->width - 1] = '\0';
 		memset(s, '-', (horiz_spacing + 1) * screen->width - 1);
 		
