@@ -9,6 +9,5 @@ void raw_off(void);
 
 // returns 'U','D','L','R', or 0 if no arrow pressed
 Key read_input(void);
-int is_arrow_key(Key key);
 void raw_terminal_setup(void);
 #endif

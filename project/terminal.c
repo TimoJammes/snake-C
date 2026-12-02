@@ -13,17 +13,6 @@ void raw_terminal_setup(void) {
 	atexit(raw_off);
 }
 
-int is_arrow_key(Key key) {
-	switch (key) {
-		case KEY_UP:
-		case KEY_DOWN:
-		case KEY_RIGHT:
-		case KEY_LEFT:
-			return 1;
-		default:
-			return 0;
-	}
-}
 
 void raw_on(void) {
         tcgetattr(STDIN_FILENO, &orig);
