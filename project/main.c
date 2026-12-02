@@ -14,15 +14,8 @@
 
 static const double dt = (double) 1 / FPS;
 
-static double now_sec(void) {
-	struct timespec ts;
-	clock_gettime(CLOCK_MONOTONIC, &ts);
-	
-	return ts.tv_sec + ts.tv_nsec / 1e9;
-}
-
 int main(void) {
-	srand(42); //init rand(), same seed = reproducible
+	srand(time(NULL));
 	
 	raw_terminal_setup();	
 
@@ -30,28 +23,39 @@ int main(void) {
 
 	Point snake_init_pos = {2, 2};
 	Snake *snake = init_snake(screen, snake_init_pos);
-	snake_add_length(snake, screen, 0, -1, 3);
+	Point dir = {0, -1};
+	snake_add_length(snake, screen, dir, 3);
 	
 	Apple *apple = NULL;
 	regen_apple(screen, snake, &apple);
 	
-	double next = now_sec();
+	double last_time = now_sec();
+	
+//	Key key = KEY_NONE;
 
 	for (;;) {
-//		usleep(200000);
 		Key key = read_input();
-		
+	
 		if (key == KEY_QUIT)
-			break;
+			break;			
 		
-		if (is_arrow_key(key))
+		if (snake_usable_key(snake, key))
+	//		key = potential_key;
 			update_snake_dir(snake, key);
+		
+		if (now_sec() - last_time < dt) {
+			usleep(1000);			
+			continue;
+		}
+
+	//	if (is_arrow_key(key))
+	//		update_snake_dir(snake, key);
 		
 		if (update_snake_pos(snake, screen->height, screen->width))
 			break;		
 		
 		if (point_eq(apple->pos, snake->list->head->pos)) {
-			snake_add_length(snake, screen, snake->dir_y, snake->dir_x, 1);
+			snake_add_length(snake, screen, snake_tail_dir(snake), 1);
 			regen_apple(screen, snake, &apple);
 		}
 					
@@ -61,14 +65,15 @@ int main(void) {
 		draw_apple(screen, apple);
 		
 		flip(screen, 1, snake->list->length);
+		
+		last_time += dt;
 
-		next += dt;
-		double wait = next - now_sec();
+		double now = now_sec();
 
-		if (wait > 0) {
-			struct timespec s = { (time_t)wait, (long)((wait - (time_t)wait) * 1e9) };
-			nanosleep(&s, NULL);
-		}
+		if (now - last_time > 2 * dt)
+			last_time = now;
+
+		//key = KEY_NONE;
 	}
 
 	free_screen(screen);
