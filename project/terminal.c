@@ -54,6 +54,19 @@ Key read_input(void) {
 				) {
                         return KEY_QUIT;              // quit wins immediately
                 }
+                if (buf[i] == 'w' || buf[i] == 'W') {
+                        return KEY_UP;              // quit wins immediately
+                }
+                if (buf[i] == 'a' || buf[i] == 'A') {
+                        return KEY_LEFT;              // quit wins immediately
+                }
+                if (buf[i] == 's' || buf[i] == 'S') {
+                        return KEY_DOWN;              // quit wins immediately
+                }
+                if (buf[i] == 'd' || buf[i] == 'D') {
+                        return KEY_RIGHT;              // quit wins immediately
+                }
+			
                 if (buf[i] == 27 && i + 2 < n && buf[i + 1] == '[') {
                         switch (buf[i + 2]) {
                                 case 'A': result = KEY_UP;    break;
