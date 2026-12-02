@@ -2,10 +2,16 @@
 #include <unistd.h>
 #include <termios.h>
 #include <fcntl.h>
+#include <stdlib.h>
 
 #include "terminal.h"
 
 static struct termios orig;
+
+void raw_terminal_setup(void) {
+	raw_on();
+	atexit(raw_off);
+}
 
 int is_arrow_key(Key key) {
 	switch (key) {
