@@ -49,7 +49,7 @@ int main(void) {
 		draw_snake(screen, snake);
 		draw_apple(screen, apple);
 		
-		flip(screen, 1);
+		flip(screen, 1, snake->list->length);
 	}
 
 	free_screen(screen);
