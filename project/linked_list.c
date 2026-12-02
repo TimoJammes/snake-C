@@ -25,11 +25,7 @@ void append_node(LinkedList *list, Node *node) {
 	if (list->head == NULL) {
 		list->head = node;
 		list->tail = list->head;
-		list->head->next = list->tail;
-	}
-	else if (list->head == list->tail){
-		list->tail = node;
-		list->head->next = list->tail;
+		list->head->next = NULL;
 	}
 	else {
 		list->tail->next = node;
