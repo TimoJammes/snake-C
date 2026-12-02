@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <string.h>
+#include <assert.h>
 
 #include "linked_list.h"
 #include "snake.h"
@@ -7,10 +8,9 @@
 #include "utils.h"
 #include "config.h"
 #include "display.h"
-
 bool *snake_present;
 
-Snake *init_snake(struct Screen *screen, const Point pos) {
+Snake *init_snake(const struct Screen *screen, const Point pos) {
 	
 	snake_present = calloc(screen->height * screen->width, sizeof *snake_present);
 	memset(snake_present, 0, screen->height * screen->width);
@@ -27,6 +27,22 @@ Snake *init_snake(struct Screen *screen, const Point pos) {
 	return snake;
 }
 
+void snake_add_length(Snake *snake, const struct Screen *screen, const int dir_y, const int dir_x, const int n_nodes) {
+	assert(!(dir_y != 0 && dir_x != 0));
+	assert(!(dir_y == 0 && dir_x == 0));
+
+	for (int i=0; i < n_nodes; i++) {
+		Node *tail = snake->list->tail;
+		int y = wrap(tail->pos.y + dir_y, screen->height);
+		int x = wrap(tail->pos.x + dir_x, screen->width);
+
+		Point pos = {y, x};
+		Node *node = init_node(pos);
+		append_node(snake->list, node);
+	}
+
+
+}
 int update_snake(Snake *snake, const Key key, const int screen_height, const int screen_width) {
 	switch (key) {
                 case KEY_LEFT:

@@ -17,7 +17,8 @@ typedef struct Snake {
 } Snake;
 
 
-Snake *init_snake(struct Screen *screen, const Point pos);
+Snake *init_snake(const struct Screen *screen, const Point pos);
+void snake_add_length(Snake *snake, const struct Screen *screen, const int dir_y, const int dir_x, const int n_nodes);
 //returns -1 if snake collides with itself; 0 if snake survives update
 int update_snake(Snake *snake, const Key key, const int screen_height, const int screen_width);
 void free_snake(Snake *snake);
