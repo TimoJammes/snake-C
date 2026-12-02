@@ -1,19 +1,22 @@
 A terminal-based Snake game recreation in C.
 
-Getting started:
-- clone the project
-- make sure you have gcc installed to compile the C program (or edit the Makefile to use your compiler of choice)
-- type the `make` command in the parent directory
-- once the program has successfully compiled, run the game with `./snake` in the parent directory.
+
+## Getting started
+
+**Requirements:** `gcc` and `make` (or edit the `Makefile` to use another compiler).
+
+```bash
+git clone https://github.com/TimoJammes/snake.git
+cd snake
+make
+./snake
+```
 
 The game is played using the arrow keys or WASD.
-You can end the game at any time by pressing `x` or `q`.
+`x` or `q` end the game.
 
 
-Author: 
+## Author
 
-Timothe Jammes
-
-github.com/TimoJammes
-
-timothe.jammes@gmail.com
+**Timothé Jammes**
+[GitHub](https://github.com/TimoJammes) · [timothe.jammes@gmail.com](mailto:timothe.jammes@gmail.com)
