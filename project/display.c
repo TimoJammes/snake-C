@@ -7,6 +7,7 @@
 #include "point.h"
 #include "linked_list.h"
 #include "utils.h"
+#include "apple.h"
 
 const int DO_BORDER = 1;
 int has_drawn = 0;
@@ -53,6 +54,10 @@ void draw_snake(const Screen *screen, const struct Snake *snake) {
 		set_cell(screen, node->pos, 'x');
                 node = node->next;
         }
+}
+
+void draw_apple(const Screen *screen, const struct Apple *apple) {
+	set_cell(screen, apple->pos, 'A');
 }
 
 void flip(const Screen *screen, const int horiz_spacing) {
