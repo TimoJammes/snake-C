@@ -7,7 +7,7 @@ struct Snake;
 struct Screen;
 
 
-const char APPLE_CHAR = 'O';
+#define APPLE_CHAR 'O'
 
 typedef struct Apple {
 	Point pos;
