@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -MMD -MP
-SRCDIR = project
+SRCDIR = src
 BUILD = build
 SRCS = main.c display.c snake.c linked_list.c terminal.c utils.c point.c apple.c
 OBJS = $(SRCS:%.c=$(BUILD)/%.o)
